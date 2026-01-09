@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>DocumentVault | Coffre-fort</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #6366f1;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: #334155;
+            --public: #22c55e;
+            --protected: #f59e0b;
+            --private: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+            line-height: 1.5;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header h1 { font-size: 2rem; margin: 0; color: white; }
+        .header p { color: var(--text-dim); margin: 5px 0 0 0; }
+
+        /* Grille des colonnes de visibilité */
+        .vault-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .column {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .col-title {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot { height: 8px; width: 8px; border-radius: 50%; margin-right: 10px; }
+
+        /* Cartes de documents */
+        .doc-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .doc-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .doc-name {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .doc-meta {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Utilitaires de couleurs */
+        .txt-public { color: var(--public); }
+        .txt-protected { color: var(--protected); }
+        .txt-private { color: var(--private); }
+        .bg-public { background: var(--public); }
+        .bg-protected { background: var(--protected); }
+        .bg-private { background: var(--private); }
+
+        .btn-new {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div>
+<div class="header">
+    <div>
+        <h1>Mon Coffre-fort</h1>
+        <p>Structure de stockage sécurisée</p>
+    </div>
+    <a th:href="@{/user/files/form}" class="btn-new">+ Ajouter</a>
+</div>
+
+<div class="vault-container">
+
+    <div class="column">
+        <div class="col-title txt-public">
+            <span class="dot bg-public"></span> PUBLIC
+        </div>
+
+        <div class="doc-item" th:each="doc : ${public}">
+            <span class="doc-name" th:text="${doc.name}"></span>
+            <div class="doc-meta">
+                <span>12 KB</span>
+                <span th:text="${doc.createdAt}"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="column">
+        <div class="col-title txt-protected">
+            <span class="dot bg-protected"></span> PROTECTED
+        </div>
+
+        <div class="doc-item" th:each="doc: ${protected}">
+            <span class="doc-name" th:text=" ${doc.name}">🔒 </span>
+            <div class="doc-meta">
+                <span>450 KB</span>
+                <span th:text ="${doc.createdAt}">Hier</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="column">
+        <div class="col-title txt-private">
+            <span class="dot bg-private"></span> PRIVATE
+        </div>
+
+        <div class="doc-item" th:each="doc : ${private}">
+            <span class="doc-name" th:text="${doc.name}">Mots_de_passe.txt</span>
+            <div class="doc-meta" >
+                <span>1 KB</span>
+                <span th:text="${doc.createAt}"></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

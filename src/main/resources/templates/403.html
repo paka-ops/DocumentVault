@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocumentVault | Accès Refusé</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --accent: #ef4444; /* Rouge Alerte */
+      --card: #1e293b;
+      --text: #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+              radial-gradient(circle at 50% 50%, #1e1b4b, #0f172a),
+              repeating-linear-gradient(45deg, rgba(239, 68, 68, 0.05) 0px, rgba(239, 68, 68, 0.05) 2px, transparent 2px, transparent 10px);
+      color: var(--text);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .error-container {
+      text-align: center;
+      background: rgba(30, 41, 59, 0.8);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+      max-width: 500px;
+      backdrop-filter: blur(10px);
+    }
+
+    .icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      filter: drop-shadow(0 0 10px var(--accent));
+    }
+
+    h1 {
+      font-size: 6rem;
+      margin: 0;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    p {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .btn-return {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-return:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 15px var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Animation de scan de sécurité */
+    .scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 15px var(--accent);
+      opacity: 0.5;
+      animation: scan 4s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scan-line"></div>
+
+<div class="error-container">
+  <div class="icon">🛡️</div>
+  <h1>403</h1>
+  <h2>Zone Restreinte</h2>
+  <p>
+    Accès refusé. Vous n'avez pas les autorisations nécessaires pour franchir ce périmètre de sécurité.
+    Votre tentative a été journalisée.
+  </p>
+  <a href="/home" class="btn-return">Retour au Coffre-fort</a>
+</div>
+
+</body>
+</html>

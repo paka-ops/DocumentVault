@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <style>
+        /* ... Bases CSS ... */
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .doc-card { background: var(--card); border: 1px solid #334155; padding: 1.5rem; border-radius: 0.75rem; position: relative; }
+        .badge { font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 1rem; text-transform: uppercase; font-weight: bold; }
+        .public { background: #065f46; color: #34d399; }
+        .private { background: #991b1b; color: #f87171; }
+        .add-doc-btn { background: #10b981; padding: 0.6rem 1.2rem; border-radius: 0.5rem; color: white; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-actions">
+        <h1>Mes Documents</h1>
+        <a href="#" class="add-doc-btn">+ Nouveau Document</a>
+    </div>
+
+    <div class="doc-grid">
+        <div class="doc-card">
+            <span class="badge private">Private</span>
+            <h3>Note Stratégique 2025</h3>
+            <p style="color: #94a3b8; font-size: 0.9rem;">Dernière modification : Il y a 2h</p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                <button style="background: #334155; flex: 1; padding: 0.4rem;">Modifier</button>
+                <button style="background: #7f1d1d; flex: 1; padding: 0.4rem;">Supprimer</button>
+            </div>
+        </div>
+
+        <div class="doc-card">
+            <span class="badge public">Public</span>
+            <h3>Manuel Utilisateur API</h3>
+            <p style="color: #94a3b8; font-size: 0.9rem;">Dernière modification : Hier</p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                <button style="background: #334155; flex: 1; padding: 0.4rem;">Modifier</button>
+                <button style="background: #7f1d1d; flex: 1; padding: 0.4rem;">Supprimer</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

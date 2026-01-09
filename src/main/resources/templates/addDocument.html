@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root { --primary: #6366f1; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 40px; }
+
+        .form-container {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #334155;
+        }
+
+        h2 { margin-top: 0; color: #818cf8; font-size: 1.5rem; }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #cbd5e1; }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .visibility-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .vis-option {
+            background: #334155;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .vis-option:hover { background: #475569; }
+
+        input[type="radio"] { display: none; }
+
+        /* Style quand l'option est sélectionnée */
+        input[type="radio"]:checked + .vis-option {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover { background: #4f46e5; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Nouveau Document</h2>
+    <form th:object="${document}" method="post" th:action="@{/documents}">
+        <div class="form-group">
+            <label for="title">Titre du document</label>
+            <input type="text" id="title" th:field="*{name}"  placeholder="Ex: Rapport de Projet" required>
+        </div>
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+            <div class="icon">📤</div>
+            <p id="fileName">Cliquez pour ajouter un fichier</p>
+
+            <input type="file" id="fileInput" th:field="*{data}" style="display: none;"
+                   onchange="showName(this)">
+        </div>
+        <div class="form-group">
+            <label for="content">Contenu / Note textuelle</label>
+            <textarea id="content" rows="6" th:field="*{content}" placholder="Écrivez votre contenu ici..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Niveau de visibilité</label>
+            <div class="visibility-options" >
+                <label>
+                    <input type="radio"  th:field="*{visiblity}" th:value="${PUBLIC}" checked>
+                    <div class="vis-option">Public</div>
+                </label>
+                <label>
+                    <input type="radio" th:field="*{visiblity}" th:value="${PROTECTED}">
+                    <div class="vis-option">Protected</div>
+                </label>
+                <label>
+                    <input type="radio" th:field="*{visiblity}" th:value="${PRIVATE}">
+                    <div class="vis-option">Private</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group" id="pwd-field">
+            <label for="doc-password">Mot de passe du document (Optionnel)</label>
+            <input type="password" id="doc-password" style="width: 100%; padding: 0.8rem; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white;" placeholder="Pour l'accès Protected">
+        </div>
+
+        <button type="submit" class="btn-submit">Enregistrer dans le Vault</button>
+    </form>
+</div>
+<script>
+    function showName(input) {
+        const label = document.getElementById('fileName');
+        if (input.files && input.files[0]) {
+            label.innerText = "Fichier sélectionné : " + input.files[0].name;
+            label.style.color = "#22c55e"; // Devient vert
+        }
+    }
+</script>
+</body>
+</html>
